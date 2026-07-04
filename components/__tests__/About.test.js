@@ -1,9 +1,8 @@
 import { About } from "../About"
-import { render, screen } from "@testing-library/react";
-  
+import { render, screen } from "@testing-library/react"
+import "@testing-library/jest-dom";
 
-test("Test About us Page", ()=> {
-render(<About/>);
-const text1 = screen.findAllByText('I am in About Us Page');
-console.log(text1);
+test("Test About us Page", () => {
+  render(<About />)
+  expect(screen.getByText("I am in About Us Page")).toBeInTheDocument()
 })
